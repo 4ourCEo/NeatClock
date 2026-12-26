@@ -304,6 +304,17 @@ function App() {
           }
         />
 
+        <p className="no-print mt-6 text-center text-sm text-theme-text-muted">
+          <a
+            href="https://neatclock-business-interest-page-for-proposed-y23398zwjw.openbot.site/?src=nc_generator_01"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="underline underline-offset-2 hover:text-theme-text transition-colors"
+          >
+            Run a service business? Preview four recurring calendar reminders ($9 proposed, checkout closed).
+          </a>
+        </p>
+
         <PrintsFooterCta activePreset={activePreset} />
         <HomeFaq />
         <SiteFooter onOpenInterest={() => openInterest('footer')} />
