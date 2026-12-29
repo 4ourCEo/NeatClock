@@ -42,9 +42,11 @@ export function createDownload(env, request) {
       const charge = p?.latest_charge;
       if (s.id !== id || s.livemode !== live || s.payment_link !== link ||
           s.mode !== 'payment' || s.status !== 'complete' || s.payment_status !== 'paid' ||
-          s.amount_total !== 900 || s.currency !== 'usd' || items?.has_more !== false ||
+          s.amount_subtotal !== 900 || !Number.isSafeInteger(s.total_details?.amount_tax) ||
+          s.total_details.amount_tax < 0 || s.total_details.amount_discount !== 0 ||
+          s.amount_total !== 900 + s.total_details.amount_tax || s.currency !== 'usd' || items?.has_more !== false ||
           items.data?.length !== 1 || items.data[0].price?.id !== price || items.data[0].quantity !== 1 ||
-          p?.status !== 'succeeded' || p.amount_received !== 900 || p.currency !== 'usd' ||
+          p?.status !== 'succeeded' || p.amount_received !== s.amount_total || p.currency !== 'usd' ||
           charge?.paid !== true || charge.amount_refunded !== 0 || charge.disputed !== false) return denied();
     } catch { return unavailable(); }
     res.setHeader('Content-Type','application/zip');
